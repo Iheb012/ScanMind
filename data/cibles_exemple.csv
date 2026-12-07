@@ -1,0 +1,7 @@
+ip,machine,famille
+192.168.56.10,ubuntu-22,Linux
+192.168.56.11,debian-12,Linux
+192.168.56.12,win10,Windows
+192.168.56.13,winserver-2022,Windows
+192.168.56.14,freebsd-14,BSD
+192.168.56.15,pfsense,Réseau

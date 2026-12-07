@@ -1,0 +1,15 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  qualite:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dépendances système (tkinter et écran virtuel)
+        run: sudo apt-get update && sudo apt-get install -y python3-tk python3-pip xvfb
+      - name: Outils de qualité
+        run: pip install --break-system-packages -r requirements-dev.txt
+      - name: PEP 8 (ruff)
+        run: ruff check .
+      - name: Tests (pytest, sans écran réel)
+        run: xvfb-run -a python3 -m pytest -q || [ $? -eq 5 ]   # 5 = aucun test encore collecté
